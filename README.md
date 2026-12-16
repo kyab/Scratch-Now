@@ -15,9 +15,9 @@ https://www.youtube.com/watch?v=ywexuLjjwkQ
 ### Recording / streaming: both the original and the scratched sound are recorded
 When Scratch Now is running and you record or stream with system audio — using macOS screen recording or OBS (Open Broadcaster Software) — the recording contains both the original sound (Safari playing YouTube, Spotify, etc.) and the scratched sound from Scratch Now, so it sounds doubled. You only hear the scratched sound yourself.
 
-**Why:** ScreenCaptureKit (Apple's screen and audio capture framework) captures audio per app, so the original sound that Scratch Now mutes is still captured. Apple's API has no option to avoid this.
+**Why:** This is a limitation of macOS.
 
-**Workaround:** Use the virtual audio driver [Background Music](https://github.com/kyleneideck/BackgroundMusic).
+**Workaround:** Use the virtual audio driver [Background Music](https://github.com/kyleneideck/BackgroundMusic). You can also use other virtual audio utilities.
 
 1. Install Background Music. See https://github.com/kyleneideck/BackgroundMusic for download and install instructions.
 2. Set the system default output device to Background Music.
@@ -32,9 +32,9 @@ To keep hearing the sound yourself, choose the final output device (speakers or 
 ### 録画・配信: 元の音と Scratch Now の加工音の両方が録られる
 Scratch Now の起動中に、macOS 標準のスクリーン収録や OBS（Open Broadcaster Software）でシステム音声込みで録画・配信すると、元の音（Safari の YouTube、Spotify など）と Scratch Now の加工音の両方が録られ、二重に聞こえます。本人の耳には加工音しか聞こえません。
 
-**理由:** ScreenCaptureKit（Apple の画面・音声キャプチャ用フレームワーク）はアプリごとに音を取るため、Scratch Now がミュートした元の音も録画に入ります。Apple の API には、これを避けるオプションがありません。
+**理由:** この問題は macOS の制限です。
 
-**回避策:** 仮想オーディオドライバの [Background Music](https://github.com/kyleneideck/BackgroundMusic) を使います。
+**回避策:** 仮想オーディオドライバの [Background Music](https://github.com/kyleneideck/BackgroundMusic) を使います。他の仮想オーディオユーティリティを使うこともできます。
 
 1. Background Music をインストールします。入手・インストール方法は https://github.com/kyleneideck/BackgroundMusic を参照してください。
 2. システムのデフォルト出力を Background Music にします。
