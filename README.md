@@ -23,10 +23,9 @@ When Scratch Now is running and you record or stream with system audio — using
 2. Set the system default output device to Background Music.
 3. In your screen recording settings, set the audio input to Background Music.
 
-Only the scratched sound is recorded.
+Only the scratched sound is recorded. This was verified with macOS screen recording. The same idea applies when you record with other capture apps or stream with OBS: set the virtual driver as the default output and as the audio input of the capture app.
 
-> 要確認 (to be confirmed): Whether this workaround was verified with macOS screen recording, OBS, or both.  
-> 要確認 (to be confirmed): Whether you can still hear the sound on your speakers / headphones while the default output is Background Music.
+To keep hearing the sound yourself, choose the final output device (speakers or headphones) in the virtual driver's routing app. When you use Background Music, its app runs in the menu bar and lets you select the output device. Some other virtual drivers also let you choose where their output is routed.
 
 ## トラブルシューティング
 
@@ -41,10 +40,9 @@ Scratch Now の起動中に、macOS 標準のスクリーン収録や OBS（Open
 2. システムのデフォルト出力を Background Music にします。
 3. スクリーン収録側の音声入力を Background Music にします。
 
-これで加工音だけが録れます。
+これで加工音だけが録れます。macOS 標準のスクリーン収録で確認しています。ほかのキャプチャアプリで録画する場合や OBS で配信する場合も考え方は同じで、仮想ドライバを既定の出力と、キャプチャアプリの音声入力にしてください。
 
-> 要確認: この回避策の確認が macOS 標準のスクリーン収録・OBS のどちら（または両方）で行われたか。  
-> 要確認: デフォルト出力を Background Music にしている間も、スピーカー / ヘッドフォンで音が聞こえるか。
+自分でも音を聞くには、仮想ドライバのルーティングアプリで最終的な出力デバイス（スピーカーやヘッドフォン）を選びます。Background Music を使う場合は、メニューバーで動くアプリから出力デバイスを選べます。ほかの仮想ドライバにも、出力のルーティング先を選べるものがあります。
 
 ## License
 MIT
