@@ -12,7 +12,7 @@ https://www.youtube.com/watch?v=ywexuLjjwkQ
 
 ## Troubleshooting
 
-### Recording / streaming: both the original and the scratched sound are recorded
+### Both the original sound and the Scratch Now processed sound are recorded when recording or streaming
 If you use Scratch Now while recording or streaming with system audio using macOS screen recording or OBS (Open Broadcaster Software), both the original sound (YouTube in Safari, Spotify, etc.) and the sound processed by scratching in Scratch Now are captured or streamed. The speakers or headphones of the Mac running Scratch Now and doing the recording or streaming correctly play only the processed sound, but the audio of the recorded video and the audio heard by stream viewers unintentionally sound doubled, which can leave an unpleasant impression.
 
 **Why:** This is a limitation of macOS.
@@ -29,7 +29,7 @@ To keep hearing the sound yourself, choose the final output device (speakers or 
 
 ## トラブルシューティング
 
-### 録画・配信: 元の音と Scratch Now の加工音の両方が録られる
+### 録画・配信時に元の音と Scratch Now の加工音の両方が録られる
 macOS 標準のスクリーン収録や OBS（Open Broadcaster Software）でシステム音声込みで録画・配信する際にScratch Nowを使用すると、元の音（Safari の YouTube、Spotify など）と Scratch Now でのスクラッチによる加工音の両方がキャプチャ、または配信されてしまいます。ScratchNowを起動し、録画・配信しているmacのスピーカーやヘッドフォンからは正常に加工音しか聞こえませんが、録画した動画の音声や配信の視聴者に聞こえる音声は、意図せず二重に聞こえてしまい、不快な印象を与えかねません。
 
 **理由:** この問題は macOS の制限です。
