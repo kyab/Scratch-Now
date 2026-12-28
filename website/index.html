@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scratch Now</title>
+<meta name="description" content="A free Mac app that puts a turntable on whatever you are listening to: YouTube, Music, Spotify, game streams and more.">
+<link rel="canonical" href="https://kyab.github.io/Scratch-Now/">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="icon-256.png" sizes="256x256" type="image/png">
+<link rel="apple-touch-icon" href="icon-256.png">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kyab.github.io/Scratch-Now/">
+<meta property="og:title" content="Scratch Now: scratch whatever your Mac is playing">
+<meta property="og:description" content="A free Mac app that puts a turntable on whatever you are listening to.">
+<meta property="og:image" content="https://kyab.github.io/Scratch-Now/media/share.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+@font-face {
+  font-family: "Familjen Grotesk";
+  src: url("fonts/familjen-grotesk-latin-wght-normal.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light;
+  --black: #000;
+  --white: #fff;
+  --grey: #5c5c5c;
+  --mist: #ececec;
+  --needle: #ff9500;
+  --gutter: max(clamp(20px, 5vw, 72px), (100vw - 1240px) / 2);
+}
+
+* { box-sizing: border-box; min-width: 0; }
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  background: var(--white);
+  color: var(--black);
+  font: 400 18px/1.5 "Familjen Grotesk", "Helvetica Neue", Helvetica, sans-serif;
+}
+
+h1, h2, p, dl, dd, figure { margin: 0; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 3px solid var(--needle); outline-offset: 4px; }
+
+h1, h2 { font-weight: 600; letter-spacing: -0.03em; text-wrap: balance; }
+h1 { font-size: clamp(46px, 7vw, 104px); line-height: 0.95; }
+h2 { font-size: clamp(34px, 4.6vw, 64px); line-height: 1; }
+
+.hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: min(100svh, 900px);
+  padding: 28px var(--gutter) 56px;
+  overflow: clip;
+}
+.name { font-weight: 600; font-size: 20px; letter-spacing: -0.01em; }
+.pitch { position: relative; z-index: 1; width: min(46%, 640px); pointer-events: none; }
+.pitch a { pointer-events: auto; }
+.pitch .lead { margin-top: 28px; max-width: 30em; font-size: 20px; }
+.get { margin-top: 32px; }
+.note { margin-top: 14px; color: var(--grey); font-size: 16px; }
+
+.platter {
+  position: absolute;
+  top: 50%;
+  right: calc(var(--size) * -0.16);
+  width: var(--size);
+  height: var(--size);
+  --size: min(60vw, 940px);
+  transform: translateY(-50%);
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+.platter:active { cursor: grabbing; }
+.platter svg { display: block; width: 100%; height: 100%; }
+
+.badge { display: inline-block; }
+.badge img { display: block; height: 54px; width: auto; }
+
+.videos { padding: clamp(56px, 9vw, 128px) var(--gutter); background: var(--mist); }
+.videos figure { max-width: 1240px; margin: 36px auto 0; }
+.videos h2 { max-width: 1240px; margin: 0 auto; }
+.frame { aspect-ratio: 3326 / 2160; background: var(--black); }
+.frame > * { display: block; width: 100%; height: 100%; border: 0; }
+
+.sounds { padding: clamp(64px, 10vw, 144px) var(--gutter); background: var(--black); color: var(--white); }
+.inner { max-width: 1240px; margin: 0 auto; }
+.sounds h2 + p { margin-top: 20px; max-width: 34em; color: #bdbdbd; }
+.sounds dl { margin-top: clamp(40px, 6vw, 80px); display: grid; gap: clamp(22px, 2.6vw, 34px); }
+.sounds dl div { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 4px 32px; align-items: baseline; }
+.sounds dt { font-weight: 600; font-size: clamp(26px, 3.2vw, 42px); line-height: 1.1; letter-spacing: -0.02em; }
+.sounds dd { font-size: 20px; color: #bdbdbd; }
+
+.play { padding: clamp(64px, 10vw, 144px) var(--gutter); }
+.play .inner { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 32px; }
+.play .inner div { display: grid; gap: 20px; max-width: 34em; font-size: 20px; }
+.play small { color: var(--grey); font-size: 17px; }
+
+footer { padding: 48px var(--gutter) 40px; background: var(--mist); }
+footer .inner { display: grid; gap: 36px; }
+footer nav { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+footer .legal { color: var(--grey); font-size: 14px; max-width: 70ch; }
+
+@media (max-width: 760px) {
+  .hero { min-height: 0; gap: 32px; padding-bottom: 0; }
+  .pitch { width: auto; }
+  .platter { position: relative; top: auto; right: auto; transform: none; --size: 118vw; margin: 8px 0 -34vw -2vw; }
+  .sounds dl div, .play .inner { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <p class="name">Scratch Now</p>
+  <div class="pitch">
+    <h1>Scratch whatever your Mac is playing</h1>
+    <p class="lead">Scratch Now puts a turntable on the sound you’re already listening to: a YouTube video, a song in Music or Spotify, a game stream. Open it when the mood strikes, play for a minute, and go back to what you were doing.</p>
+    <p class="get"><a class="badge" href="https://apps.apple.com/app/scratch-now-dj/id6797190513"><img src="media/mac-app-store-badge.svg" alt="Download on the Mac App Store"></a></p>
+    <p class="note">Free, for macOS 14.4 or later</p>
+  </div>
+  <div class="platter" id="platter" role="button" tabindex="0" aria-pressed="true" aria-label="Turntable. Drag to spin it by hand, press Space to stop or start.">
+    <svg viewBox="-100 -100 200 200" aria-hidden="true">
+      <circle r="100"/>
+      <circle r="25" fill="#fff"/>
+      <circle r="27.5" fill="none" stroke="#808080" stroke-width="5" pathLength="360" stroke-dasharray="1.6 4.4"/>
+      <line id="needle" x2="50" stroke="#ff9500" stroke-width="1.7"/>
+    </svg>
+  </div>
+</header>
+
+<main>
+  <section class="videos">
+    <h2>Scratch what you watch</h2>
+    <figure>
+      <div class="frame"><iframe src="https://www.youtube-nocookie.com/embed/kkdi1bibfrQ" title="Scratch Now demo: scratching a snowboarding video playing in Safari" loading="lazy" allow="encrypted-media; fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+    </figure>
+  </section>
+
+  <section class="sounds">
+    <div class="inner">
+      <h2>If you can hear it, you can scratch it</h2>
+      <p>Scratch Now works on your Mac’s sound itself, so there are no tracks to load and nothing to connect.</p>
+      <dl>
+        <div><dt>YouTube</dt><dd>The song behind a snowboarding clip</dd></div>
+        <div><dt>Music and Spotify</dt><dd>That one bar you always wait for</dd></div>
+        <div><dt>Game streams</dt><dd>The commentator, mid-sentence</dd></div>
+        <div><dt>Podcasts</dt><dd>Any word that deserves a second go</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="play">
+    <div class="inner">
+      <h2>Put your hand on the record</h2>
+      <div>
+        <p>Drag the platter, or scroll with two fingers on your trackpad. Let go and it glides back up to speed.</p>
+        <p>Press Space to stop, and the platter winds down the way a real one does.</p>
+        <small>The first time you open it, macOS asks to allow system audio recording. That is how Scratch Now hears what’s playing. The sound is processed on your Mac and is never saved or sent anywhere.</small>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <nav aria-label="More">
+      <a href="https://apps.apple.com/app/scratch-now-dj/id6797190513">Mac App Store</a>
+      <a href="https://github.com/kyab/Scratch-Now/blob/main/PRIVACY.md">Privacy policy</a>
+      <a href="https://x.com/kyab212" aria-label="Contact: @kyab212 on X">Contact: @kyab212</a>
+    </nav>
+    <p class="legal">© 2026 Koji Yoshioka. Apple, Mac and macOS are trademarks of Apple Inc., registered in the U.S. and other countries. App Store is a service mark of Apple Inc. YouTube and Spotify are trademarks of their owners, who are not affiliated with Scratch Now.</p>
+  </div>
+</footer>
+
+<script>
+{
+  const platter = document.getElementById('platter');
+  const needle = document.getElementById('needle');
+  const DEG_PER_SEC = 33.3 / 60 * 360;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let angle = -35;
+  let playing = !still;
+  let speed = playing ? DEG_PER_SEC : 0;
+  let grab = null;
+  let last = performance.now();
+
+  const pointerAngle = (e) => {
+    const box = platter.getBoundingClientRect();
+    return Math.atan2(e.clientY - box.top - box.height / 2, e.clientX - box.left - box.width / 2) * 180 / Math.PI;
+  };
+  const toggle = () => {
+    playing = !playing;
+    platter.setAttribute('aria-pressed', playing);
+  };
+  platter.setAttribute('aria-pressed', playing);
+
+  platter.addEventListener('pointerdown', (e) => {
+    platter.setPointerCapture(e.pointerId);
+    grab = { at: pointerAngle(e), time: e.timeStamp };
+    speed = 0;
+  });
+  platter.addEventListener('pointermove', (e) => {
+    if (!grab) return;
+    const at = pointerAngle(e);
+    const turn = ((at - grab.at + 540) % 360) - 180;
+    const dt = Math.max(e.timeStamp - grab.time, 1) / 1000;
+    angle += turn;
+    speed = Math.max(-1500, Math.min(1500, turn / dt));
+    grab = { at, time: e.timeStamp };
+  });
+  const release = () => { grab = null; };
+  platter.addEventListener('pointerup', release);
+  platter.addEventListener('pointercancel', release);
+  platter.addEventListener('keydown', (e) => {
+    if (e.key !== ' ' && e.key !== 'Enter') return;
+    e.preventDefault();
+    if (!e.repeat) toggle();
+  });
+
+  const frame = (now) => {
+    const dt = Math.min(now - last, 50) / 1000;
+    last = now;
+    if (!grab) {
+      const target = playing ? DEG_PER_SEC : 0;
+      speed += (target - speed) * (1 - Math.exp(-dt / 0.35));
+      angle += speed * dt;
+    }
+    needle.setAttribute('transform', `rotate(${angle % 360})`);
+    requestAnimationFrame(frame);
+  };
+  requestAnimationFrame(frame);
+}
+</script>
+</body>
+</html>
